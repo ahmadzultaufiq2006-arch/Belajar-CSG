@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:11.449
+Selamat datang di video terakhir. Kita akan mengenal Linear Bounded Automata, atau LBA, mesin yang mengenali bahasa peka konteks.
+
+00:00:12.199 --> 00:00:25.481
+Untuk mengenali bahasa peka konteks, kita butuh mesin yang lebih kuat dari pushdown automata. Kandidat pertama adalah Turing Machine, mesin dengan pita tak terbatas.
+
+00:00:25.531 --> 00:00:35.328
+Tetapi Turing Machine justru terlalu kuat. Ia mengenali bahasa Tipe-0, yang lebih luas dari bahasa peka konteks.
+
+00:00:36.078 --> 00:00:44.097
+Jawabannya adalah Linear Bounded Automata. LBA adalah Turing Machine yang pitanya dibatasi sepanjang input.
+
+00:00:44.147 --> 00:00:51.839
+Pita diapit penanda kiri dan penanda kanan, dan kepala baca tidak boleh melewatinya.
+
+00:00:52.589 --> 00:01:04.292
+Lihat simulasinya. Kepala baca mulai dari sel pertama dan bergerak ke kanan, di atas input a a b b c c.
+
+00:01:04.342 --> 00:01:12.886
+Ketika mencapai penanda kanan, kepala tidak bisa maju lagi. Ia hanya bisa kembali ke kiri.
+
+00:01:12.936 --> 00:01:21.681
+Begitu pula di penanda kiri. Karena itu, memori yang dipakai LBA sebanding dengan panjang inputnya.
+
+00:01:22.431 --> 00:01:29.397
+Mengapa LBA cocok untuk CSG? Karena aturan CSG tidak pernah memperpendek string.
+
+00:01:29.447 --> 00:01:44.307
+Pada turunan a a b b c c tadi, panjang bentuk kalimat hanya naik dari satu menjadi enam, lalu tetap, dan tidak pernah melebihi panjang string akhir.
+
+00:01:44.357 --> 00:01:53.102
+Karena itu, untuk memeriksa sebuah string, mesin cukup bekerja di dalam pita sepanjang string tersebut.
+
+00:01:53.852 --> 00:02:03.976
+LBA melengkapi pasangan dalam hierarki Chomsky. Tata bahasa regular dikenali Finite Automata, dan bebas konteks dikenali Pushdown Automata.
+
+00:02:04.026 --> 00:02:12.244
+Tata bahasa peka konteks dikenali Linear Bounded Automata, dan tanpa batasan dikenali Turing Machine.
+
+00:02:12.994 --> 00:02:21.213
+Terima kasih sudah belajar bersama. Sekarang, uji pemahamanmu lewat kuis interaktif di halaman ini.
