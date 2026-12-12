@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar Context Sensitive Grammar | TBO Lab</title>
+<meta name="description" content="Belajar Context Sensitive Grammar (Tipe-1 Chomsky) lewat materi interaktif, video 9-15 menit, dan kuis. Mata kuliah Teori Bahasa dan Otomata.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2a1559;--ink:#f6f1ff;--mut:#cdbdf0;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.18);--acc:#f06bd9;--acc2:#9d7bf5;--ok:#4ade80;--bad:#fb7185;--r:18px;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:linear-gradient(165deg,#2a1559 0%,#4b2594 60%,#5d2ca8 100%) fixed;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-60px;background:#fff;color:#2a1559;padding:8px 14px;border-radius:8px;z-index:20}.skip:focus{top:12px}
+header{position:sticky;top:0;z-index:10;background:rgba(42,21,89,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.3rem;text-decoration:none}
+.mark{display:grid;grid-template-columns:14px 14px;gap:3px}.mark i{display:block;width:14px;height:14px;border-radius:3px}
+.mark i:nth-child(1){background:#7c6be0}.mark i:nth-child(2){background:#ef4444}.mark i:nth-child(3){background:#f59e0b}.mark i:nth-child(4){background:#a78bfa}
+nav{display:flex;gap:6px}
+nav a{padding:7px 18px;border-radius:99px;text-decoration:none;font-size:.9rem;color:var(--mut);transition:.2s}
+nav a:hover{color:#fff;background:var(--card)}
+nav a.on{color:#fff;background:linear-gradient(90deg,#f472d0,#a78bfa)}
+section{padding:88px 0}
+h1{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.15;font-weight:700}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:10px}
+h3{font-size:1.1rem;margin-bottom:6px}
+.lead{color:var(--mut);max-width:60ch}
+.btn{display:inline-block;border:0;cursor:pointer;font:600 .95rem Poppins,system-ui,sans-serif;padding:12px 24px;border-radius:99px;text-decoration:none;color:#fff;background:linear-gradient(90deg,#f06bd9,#9d7bf5);transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-2px)}.btn:active{transform:translateY(1px) scale(.98)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.hero{min-height:calc(100vh - 68px);display:flex;align-items:center;padding:40px 0}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero p{margin:18px 0 28px;color:var(--mut);max-width:52ch}.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;margin-top:34px;color:var(--mut);font-size:.85rem}.facts b{display:block;font-size:1.5rem;color:#fff}
+.art{position:relative;height:420px}
+.blob{position:absolute;inset:8% 2% 4% 6%;background:linear-gradient(150deg,#f472d0,#9d7bf5 70%);border-radius:58% 42% 48% 52%/50% 56% 44% 50%;animation:morph 9s ease-in-out infinite alternate}
+@keyframes morph{to{border-radius:44% 56% 60% 40%/58% 42% 58% 42%}}
+.cube{position:absolute;width:46px;height:46px;border-radius:9px;background:#e9e0ff;box-shadow:0 10px 24px rgba(0,0,0,.25);display:grid;place-items:center;font:700 1.2rem var(--mono);color:#4b2594;animation:float 5s ease-in-out infinite}
+.cube:nth-of-type(1){left:4%;top:6%}.cube:nth-of-type(2){left:46%;top:0;animation-delay:-1.5s}.cube:nth-of-type(3){right:2%;top:26%;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-12px) rotate(6deg)}}
+.win{position:absolute;left:8%;right:8%;top:24%;background:#fff;color:#2a1559;border-radius:14px;box-shadow:0 24px 50px rgba(20,5,50,.45);overflow:hidden;transition:transform .25s}
+.win:hover{transform:translateY(-4px)}
+.win .bar{display:flex;gap:6px;padding:10px 14px;background:#ece5ff}.win .bar i{width:10px;height:10px;border-radius:50%;background:#b9a6f0}
+.win pre{font:500 .95rem/1.9 var(--mono);padding:16px 20px;white-space:pre-wrap}.win em{font-style:normal;background:#f9c9ef;border-radius:4px;padding:0 3px}
+[data-enter]{animation:in .8s cubic-bezier(.2,.7,.2,1) both}.art[data-enter]{animation-delay:.15s}
+@keyframes in{from{opacity:0;transform:translateY(22px)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 20px}
+.tab{font:500 .9rem Poppins,system-ui,sans-serif;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:9px 18px;border-radius:99px;cursor:pointer;transition:.2s}
+.tab:hover{color:#fff;transform:translateY(-2px)}.tab[aria-selected=true]{color:#fff;background:linear-gradient(90deg,#f06bd9,#9d7bf5);border-color:transparent}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px}
+.panel[hidden]{display:none}
+.panel p+p,.panel ul{margin-top:12px}.panel ul{padding-left:20px;color:var(--mut)}
+code,.code{font-family:var(--mono);background:rgba(0,0,0,.28);padding:2px 8px;border-radius:6px;font-size:.92em}
+.formula{display:block;text-align:center;font-size:1.25rem;margin:18px 0;padding:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500}
+.hl{background:rgba(240,107,217,.16)}th.hl{color:#fff;font-weight:600}
+.rules{list-style:none;padding:0!important;display:grid;gap:6px}.rules li{font-family:var(--mono);background:rgba(0,0,0,.25);padding:6px 12px;border-radius:8px;color:#fff;display:flex;justify-content:space-between;gap:10px;transition:.2s}
+.rules li.on{background:linear-gradient(90deg,#f06bd9,#9d7bf5);transform:translateX(4px)}.rules small{font-family:Poppins,sans-serif;opacity:.8}
+.steps{font-family:var(--mono);font-size:1.15rem;display:grid;gap:6px;min-height:240px;align-content:start}
+.steps div{background:rgba(0,0,0,.25);padding:6px 14px;border-radius:8px;animation:in .35s both}.steps mark{background:#f06bd9;color:#fff;border-radius:4px;padding:0 2px}
+.ctl{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.tape{display:flex;gap:6px;margin:22px 0;flex-wrap:wrap}.cell{width:46px;height:56px;display:grid;place-items:center;font:600 1.15rem var(--mono);border:1.5px solid var(--line);border-radius:10px;background:rgba(0,0,0,.25);transition:.2s}
+.cell.end{background:#ef4444;border-color:#ef4444}.cell.head{background:linear-gradient(160deg,#f06bd9,#9d7bf5);border-color:transparent;transform:translateY(-6px)}
+.video{aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:rgba(0,0,0,.3);border:1px solid var(--line);display:grid;place-items:center;text-align:center;color:var(--mut)}
+.video video{width:100%;height:100%;display:block;background:#1d0e45}
+.chap button.on{border-color:var(--acc);background:linear-gradient(90deg,rgba(240,107,217,.3),rgba(157,123,245,.2))}
+.vm{color:var(--mut);font-size:.85rem;align-self:center}
+.chap{list-style:none;padding:0;display:grid;gap:8px;align-content:start}
+.chap button{width:100%;text-align:left;display:flex;gap:14px;align-items:center;font:500 .92rem Poppins,system-ui,sans-serif;color:#fff;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;transition:.2s}
+.chap button:hover{transform:translateY(-2px);border-color:var(--acc)}.chap time{font-family:var(--mono);color:#f9a8ec;min-width:44px}
+.vid{grid-template-columns:1.8fr 1fr;gap:28px;display:grid;margin-top:28px}
+.quiz{max-width:760px;margin:28px auto 0}.prog{height:8px;background:rgba(0,0,0,.28);border-radius:9px;overflow:hidden;margin-bottom:22px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f06bd9,#9d7bf5);transition:width .4s}
+.opts{display:grid;gap:10px;margin:20px 0}
+.opt{font:500 .98rem Poppins,system-ui,sans-serif;color:#fff;text-align:left;background:rgba(0,0,0,.22);border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;cursor:pointer;transition:.18s}
+.opt:hover:not([disabled]){border-color:var(--acc);transform:translateY(-2px)}.opt[disabled]{cursor:default}
+.opt.ok{background:rgba(74,222,128,.2);border-color:var(--ok)}.opt.no{background:rgba(251,113,133,.2);border-color:var(--bad)}
+.fb{min-height:64px;color:var(--mut)}.fb b{color:#fff}
+.score{font-size:3.2rem;font-weight:700;text-align:center}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.hero .wrap,.grid2,.vid{grid-template-columns:1fr}.art{height:340px}.hero{min-height:auto}header .wrap{height:auto;padding-top:10px;padding-bottom:10px;flex-direction:column;gap:6px}nav{overflow-x:auto;max-width:100%}nav a{white-space:nowrap;padding:6px 14px}html{scroll-padding-top:120px}section{padding:64px 0}.panel{padding:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#materi">Lompat ke materi</a>
+<header><div class="wrap">
+  <a class="logo" href="#beranda"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>TBO Lab</a>
+  <nav aria-label="Navigasi utama"><a href="#beranda" class="on">Beranda</a><a href="#materi">Materi</a><a href="#video">Video</a><a href="#kuis">Kuis</a></nav>
+</div></header>
+<main>
+<section class="hero" id="beranda"><div class="wrap">
+  <div data-enter>
+    <h1>Belajar Context Sensitive Grammar dari nol</h1>
+    <p>Pahami tata bahasa Tipe-1 pada hierarki Chomsky lewat materi interaktif, video belajar 9–15 menit, dan kuis 8 soal. Mata kuliah Teori Bahasa dan Otomata.</p>
+    <div class="row"><a class="btn" href="#materi">Mulai belajar materi</a><a class="btn ghost" href="#kuis">Coba kuis</a></div>
+    <div class="facts"><div><b>Tipe-1</b>hierarki Chomsky</div><div><b>4</b>topik materi</div><div><b>8</b>soal kuis</div></div>
+  </div>
+  <div class="art" data-enter aria-hidden="true">
+    <div class="blob"></div><div class="cube">a</div><div class="cube">b</div><div class="cube">c</div>
+    <div class="win"><div class="bar"><i></i><i></i><i></i></div><pre>S ⇒ aSBC
+  ⇒ aaBC<em>CB</em>…
+  ⇒ aaBBCC
+  ⇒ aabbcc ✓</pre></div>
+  </div>
+</div></section>
+
+<section id="materi"><div class="wrap">
+  <h2>Materi interaktif</h2>
+  <p class="lead">Empat topik, urut dari definisi sampai mesin pengenalnya. Klik tab, lalu coba contoh di dalamnya.</p>
+  <div class="tabs" role="tablist" aria-label="Topik materi">
+    <button class="tab" role="tab" id="t0" aria-controls="p0" aria-selected="true">1. Apa itu CSG</button>
+    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="false">2. Beda dengan RG dan CFG</button>
+    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">3. Aturan produksi</button>
+    <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">4. Linear Bounded Automata</button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0">
+    <h3>Tata bahasa peka-konteks</h3>
+    <p>Context Sensitive Grammar (CSG) adalah tata bahasa Tipe-1. Sebuah non-terminal boleh diganti hanya jika ia muncul di antara konteks tertentu. Bahasa yang dihasilkannya disebut Context Sensitive Language (CSL).</p>
+    <span class="code formula">αAβ → αγβ</span>
+    <ul>
+      <li><code>A</code> adalah satu non-terminal yang diganti.</li>
+      <li><code>α</code> dan <code>β</code> adalah konteks kiri dan kanan. Keduanya boleh kosong.</li>
+      <li><code>γ</code> adalah string terminal dan non-terminal yang tidak kosong.</li>
+      <li>Bentuk setara (non-contracting): <code>u → v</code> dengan <code>|u| ≤ |v|</code>. Panjang string tidak pernah menyusut.</li>
+    </ul>
+    <p>Contoh klasik: CSG menghasilkan <code>aⁿbⁿcⁿ</code> (n ≥ 1), bahasa yang tidak bisa dibuat oleh CFG.</p>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+    <h3>Tiga tingkat pertama hierarki Chomsky</h3>
+    <div class="tw"><table>
+      <thead><tr><th></th><th>Regular Grammar</th><th>Context Free Grammar</th><th class="hl">Context Sensitive Grammar</th></tr></thead>
+      <tbody>
+        <tr><th>Tipe</th><td>Tipe-3</td><td>Tipe-2</td><td class="hl">Tipe-1</td></tr>
+        <tr><th>Bentuk aturan</th><td><code>A → aB | a</code></td><td><code>A → γ</code></td><td class="hl"><code>αAβ → αγβ</code></td></tr>
+        <tr><th>Sisi kiri</th><td>1 non-terminal</td><td>1 non-terminal</td><td class="hl">string dengan konteks</td></tr>
+        <tr><th>Mesin pengenal</th><td>Finite Automata</td><td>Pushdown Automata</td><td class="hl">Linear Bounded Automata</td></tr>
+        <tr><th>Contoh bahasa</th><td><code>(ab)*</code></td><td><code>aⁿbⁿ</code></td><td class="hl"><code>aⁿbⁿcⁿ</code></td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:18px">Urutan cakupan bahasa: <code>Regular ⊂ CFL ⊂ CSL ⊂ Recursive ⊂ RE</code>. Setiap tingkat memperlonggar bentuk aturan, sehingga bisa mengungkapkan bahasa yang lebih kaya.</p>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+    <h3>Turunan <code>aabbcc</code> langkah demi langkah</h3>
+    <p>Tata bahasa untuk <code>aⁿbⁿcⁿ</code>. Aturan <code>CB → BC</code> bukan aturan CFG karena sisi kirinya dua simbol. Tekan tombol untuk menerapkan satu aturan.</p>
+    <div class="grid2" style="margin-top:18px">
+      <ul class="rules" id="rules"></ul>
+      <div><div class="steps" id="steps" aria-live="polite"></div>
+        <div class="ctl"><button class="btn" id="nx">Terapkan aturan berikutnya</button><button class="btn ghost" id="rs">Ulangi</button></div></div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+    <h3>Linear Bounded Automata (LBA)</h3>
+    <p>LBA adalah Turing Machine yang pitanya dibatasi sepanjang input. Pita diapit penanda kiri <code>⊢</code> dan kanan <code>⊣</code> yang tidak boleh dilewati. Mesin ini mengenali tepat bahasa Tipe-1 (CSL).</p>
+    <p>Geser kepala baca dan lihat apa yang terjadi di penanda batas.</p>
+    <div class="tape" id="tape" aria-live="polite"></div>
+    <div class="ctl"><button class="btn ghost" id="lf">← Kiri</button><button class="btn" id="rt">Kanan →</button></div>
+    <ul><li>Pita tidak bertambah: memori sebanding dengan panjang input.</li><li>Lebih kuat dari PDA, lebih lemah dari Turing Machine biasa.</li></ul>
+  </div>
+</div></section>
+
+<section id="video"><div class="wrap">
+  <h2>Video pembelajaran</h2>
+  <p class="lead">Empat video, satu untuk tiap subbab materi, total sekitar 11 menit. Narasi tampil sebagai teks di video, dan suara narasi Bahasa Indonesia diputar oleh peramban Anda.</p>
+  <div class="vid">
+    <div>
+      <div class="video"><video id="vp" controls playsinline preload="metadata" aria-label="Video pembelajaran Context Sensitive Grammar"></video></div>
+      <div class="ctl"><button class="btn ghost" id="vo" aria-pressed="true">Suara narasi: nyala</button><span class="vm" id="vm" role="status"></span></div>
+    </div>
+    <ul class="chap" id="chap"></ul>
+  </div>
+</div></section>
+
+<section id="kuis"><div class="wrap">
+  <h2>Kuis interaktif</h2>
+  <p class="lead">Delapan soal pilihan ganda. Jawaban langsung dibahas.</p>
+  <div class="quiz panel" id="quiz"></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span id="credit">Dibuat untuk mata kuliah Teori Bahasa dan Otomata</span><span>Context Sensitive Grammar</span></div></footer>
+
+<script>
+// ===== Isi bagian ini =====
+const CREDIT = "Dibuat untuk mata kuliah Teori Bahasa dan Otomata"; // tambahkan nama dan NIM Anda
+// ==========================
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+$("#credit").textContent=CREDIT;
+
+// Tab
+$$(".tab").forEach(t=>t.onclick=()=>{$$(".tab").forEach(x=>{x.setAttribute("aria-selected",x===t);$("#"+x.getAttribute("aria-controls")).hidden=x!==t})});
+$(".tabs").onkeydown=e=>{const a=$$(".tab"),i=a.findIndex(x=>x.getAttribute("aria-selected")=="true");if(e.key=="ArrowRight"||e.key=="ArrowLeft"){const n=a[(i+(e.key=="ArrowRight"?1:a.length-1))%a.length];n.click();n.focus()}};
+
+// Stepper turunan
+const R=["S → aSBC","S → aBC","CB → BC","aB → ab","bB → bb","bC → bc","cC → cc"];
+const ST=[["S",-1,0,0],["aSBC",0,0,4],["aaBCBC",1,1,4],["aaBBCC",2,3,5],["aabBCC",3,1,3],["aabbCC",4,2,4],["aabbcC",5,3,5],["aabbcc",6,4,6]];
+let si=0;
+$("#rules").innerHTML=R.map((r,i)=>`<li id="r${i}">${r}</li>`).join("");
+function drawSteps(){
+  $("#steps").innerHTML=ST.slice(0,si+1).map((s,i)=>{const[t,,a,b]=s;const h=i==si&&i>0?t.slice(0,a)+"<mark>"+t.slice(a,b)+"</mark>"+t.slice(b):t;return`<div>${i?"⇒ ":""}${h}</div>`}).join("");
+  $$("#rules li").forEach((l,i)=>l.classList.toggle("on",ST[si][1]==i));
+  $("#nx").disabled=si==ST.length-1;
+}
+$("#nx").onclick=()=>{if(si<ST.length-1){si++;drawSteps()}};
+$("#rs").onclick=()=>{si=0;drawSteps()};drawSteps();
+
+// Pita LBA
+const TP=["⊢","a","a","b","b","c","c","⊣"];let hp=1;
+function drawTape(){
+  $("#tape").innerHTML=TP.map((c,i)=>`<div class="cell${i==0||i==7?" end":""}${i==hp?" head":""}">${c}</div>`).join("");
+  $("#lf").disabled=hp<=1;$("#rt").disabled=hp>=6;
+}
+$("#lf").onclick=()=>{if(hp>1){hp--;drawTape()}};$("#rt").onclick=()=>{if(hp<6){hp++;drawTape()}};drawTape();
+
+// Video (4 subbab) dan suara narasi
+const VIDEOS=[["01-apa-itu-csg","Apa itu CSG","2:39"],["02-bedanya-dengan-rg-dan-cfg","Bedanya dengan RG dan CFG","2:39"],["03-aturan-produksi","Aturan Produksi","3:11"],["04-linear-bounded-automata","Linear Bounded Automata","2:21"]];
+const vp=$("#vp"),SS=window.speechSynthesis;let vi=0,voice=null,idv=null;
+function pick(){if(SS)idv=SS.getVoices().find(v=>/^id[-_]/i.test(v.lang))||null}
+if(SS){pick();SS.onvoiceschanged=pick}
+const cue=()=>{const t=vp.textTracks[0];return t&&t.activeCues&&t.activeCues[0]};
+function say(t){if(!voice||!idv)return;SS.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=idv;u.lang=idv.lang;SS.speak(u)}
+function btn(){$("#vo").setAttribute("aria-pressed",!!voice);$("#vo").textContent="Suara narasi: "+(voice?"nyala":"mati")}
+function loadV(i,play){
+  vi=i;if(SS)SS.cancel();const id=VIDEOS[i][0];
+  vp.poster="videos/"+id+".jpg";vp.src="videos/"+id+".mp4";vp.querySelectorAll("track").forEach(x=>x.remove());
+  const t=document.createElement("track");t.kind="metadata";t.srclang="id";t.src="videos/"+id+".vtt";vp.appendChild(t);
+  t.track.mode="hidden";t.track.oncuechange=()=>{const c=cue();if(c&&!vp.paused)say(c.text)};
+  $$("#chap button").forEach((b,j)=>b.classList.toggle("on",j==i));if(play)vp.play();
+}
+$("#chap").innerHTML=VIDEOS.map((v,i)=>`<li><button data-i="${i}"><time>${v[2]}</time>${i+1}. ${v[1]}</button></li>`).join("");
+$$("#chap button").forEach(b=>b.onclick=()=>loadV(+b.dataset.i,true));
+vp.onplay=()=>{if(voice===null){pick();voice=!!idv;btn();if(!idv)$("#vm").textContent="Suara Bahasa Indonesia tidak tersedia di perangkat ini. Narasi tetap tampil sebagai teks di video."}const c=cue();if(c)say(c.text)};
+vp.onpause=vp.onseeking=()=>{if(SS)SS.cancel()};vp.onseeked=()=>{const c=cue();if(c&&!vp.paused)say(c.text)};
+vp.onended=()=>{if(vi<VIDEOS.length-1)loadV(vi+1,true)};
+$("#vo").onclick=()=>{pick();if(!idv){$("#vm").textContent="Suara Bahasa Indonesia tidak tersedia di perangkat ini. Narasi tetap tampil sebagai teks di video.";return}
+  voice=!voice;btn();$("#vm").textContent="";if(voice&&!vp.paused){const c=cue();if(c)say(c.text)}else if(SS)SS.cancel()};
+loadV(0,false);
+
+// Kuis
+const Q=[
+["Context Sensitive Grammar termasuk tipe berapa pada hierarki Chomsky?",["Tipe-0","Tipe-1","Tipe-2","Tipe-3"],1,"CSG adalah Tipe-1. Tipe-0 unrestricted, Tipe-2 CFG, Tipe-3 regular."],
+["Pada aturan αAβ → αγβ, bagian mana yang disebut konteks?",["A","γ","α dan β","Seluruh sisi kanan"],2,"α dan β adalah konteks kiri dan kanan. A hanya boleh diganti γ bila berada di antara keduanya."],
+["Aturan mana yang sah di CSG tetapi bukan aturan CFG?",["S → aSb","A → ab","S → AB","CB → BC"],3,"Sisi kiri CB terdiri dari dua simbol. CFG mengharuskan satu non-terminal di sisi kiri."],
+["Mesin apa yang mengenali Context Sensitive Language?",["Finite Automata","Pushdown Automata","Linear Bounded Automata","Mesin Mealy"],2,"CSL dikenali tepat oleh Linear Bounded Automata."],
+["Bahasa aⁿbⁿcⁿ (n ≥ 1) termasuk jenis bahasa apa?",["Regular","CFL","CSL tetapi bukan CFL","Tidak dapat dikenali mesin apa pun"],2,"aⁿbⁿcⁿ bisa dihasilkan CSG, tetapi tidak oleh CFG. Jadi ia CSL yang bukan CFL."],
+["Syarat bentuk non-contracting pada CSG adalah ...",["|ruas kiri| ≤ |ruas kanan|","|ruas kiri| ≥ |ruas kanan|","Ruas kanan harus terminal","Ruas kiri harus satu simbol"],0,"Aturan u → v tidak boleh memperpendek string, yaitu |u| ≤ |v|."],
+["Apa yang membedakan LBA dari Turing Machine biasa?",["Tidak punya kepala baca","Pitanya dibatasi sepanjang input","Hanya boleh bergerak ke kanan","Tidak memiliki state"],1,"Kepala LBA tidak boleh melewati penanda kiri dan kanan, sehingga memori terbatas pada panjang input."],
+["Urutan cakupan bahasa dari yang terkecil adalah ...",["CFL ⊂ Regular ⊂ CSL ⊂ RE","Regular ⊂ CFL ⊂ CSL ⊂ RE","Regular ⊂ CSL ⊂ CFL ⊂ RE","CSL ⊂ CFL ⊂ Regular ⊂ RE"],1,"Setiap tingkat memuat tingkat di bawahnya: Regular ⊂ CFL ⊂ CSL ⊂ Recursive ⊂ RE."]];
+let qi=0,sc=0,done=false;
+function quiz(){
+  const q=$("#quiz");
+  if(qi>=Q.length){
+    const m=sc>=7?"Luar biasa, konsep CSG sudah kuat.":sc>=5?"Bagus. Ulangi materi aturan produksi untuk memantapkan.":"Pelajari lagi materi dan videonya, lalu coba kuis sekali lagi.";
+    q.innerHTML=`<div class="prog"><i style="width:100%"></i></div><p class="score">${sc} / ${Q.length}</p><p class="lead" style="margin:8px auto 22px;text-align:center">${m}</p><div class="ctl" style="justify-content:center"><button class="btn" id="again">Ulangi kuis</button><a class="btn ghost" href="#materi">Buka materi</a></div>`;
+    $("#again").onclick=()=>{qi=0;sc=0;quiz()};return;
+  }
+  const[t,o,a,e]=Q[qi];done=false;
+  q.innerHTML=`<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${Q.length}" aria-valuenow="${qi}"><i style="width:${qi/Q.length*100}%"></i></div><p style="color:var(--mut);font-size:.85rem">Soal ${qi+1} dari ${Q.length}</p><h3 style="font-size:1.25rem;margin-top:4px">${t}</h3><div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}">${x}</button>`).join("")}</div><div class="fb" id="fb" aria-live="polite"></div><div class="ctl"><button class="btn" id="nq" disabled>${qi==Q.length-1?"Lihat skor":"Soal berikutnya"}</button></div>`;
+  $$(".opt").forEach(b=>b.onclick=()=>{
+    if(done)return;done=true;const i=+b.dataset.i;
+    $$(".opt").forEach((x,j)=>{x.disabled=true;if(j==a)x.classList.add("ok");else if(j==i)x.classList.add("no")});
+    if(i==a)sc++;
+    $("#fb").innerHTML=(i==a?"<b>Benar.</b> ":"<b>Belum tepat.</b> ")+e;$("#nq").disabled=false;$("#nq").focus();
+  });
+  $("#nq").onclick=()=>{qi++;quiz()};
+}
+quiz();
+
+// Penanda menu aktif
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+$$("main section").forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
